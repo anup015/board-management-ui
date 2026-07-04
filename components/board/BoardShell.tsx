@@ -10,7 +10,19 @@ import ResolutionsList from "./ResolutionsList";
 import Members from "./Members";
 import Voting from "./Voting";
 import NewMeetingModal from "./NewMeetingModal";
-import { MEETINGS } from "@/lib/mock-data";
+import { MEETINGS, ACTIVITY_FEED } from "@/lib/mock-data";
+import {
+  Bell,
+  Clock,
+  Sparkles,
+  Calendar,
+  Eye,
+  CheckCircle2,
+  Upload,
+  UserCheck,
+  AlertCircle,
+  X,
+} from "lucide-react";
 
 export type BoardTab = "overview" | "meetings" | "archive" | "resolutions" | "voting" | "members";
 
@@ -28,6 +40,8 @@ export default function BoardShell() {
   const [selectedMeetingId, setSelectedMeetingId] = useState<string | null>(null);
   const [showNewMeeting, setShowNewMeeting]       = useState(false);
   const [activeModule, setActiveModule]           = useState<string>("board");
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [detailNotification, setDetailNotification] = useState<any | null>(null);
 
   const openMeeting = (id: string) => {
     setSelectedMeetingId(id);
@@ -35,6 +49,23 @@ export default function BoardShell() {
   };
 
   const selectedMeeting = MEETINGS.find((m) => m.id === selectedMeetingId) ?? null;
+
+  const handleNotificationClick = (item: any) => {
+    setShowNotifications(false);
+    if (item.id === "act1") {
+      setActiveModule("board");
+      setActiveTab("resolutions");
+      setSelectedMeetingId(null);
+    } else if (item.id === "act2" || item.id === "act5") {
+      setActiveModule("board");
+      setSelectedMeetingId("upcoming");
+      setActiveTab("meetings");
+    } else if (item.id === "act4") {
+      setActiveModule("docs");
+    } else {
+      setDetailNotification(item);
+    }
+  };
 
   const renderContent = () => {
     if (activeTab === "meetings" && selectedMeeting) {
@@ -71,7 +102,7 @@ export default function BoardShell() {
   };
 
   return (
-    <div className="flex h-screen bg-background overflow-hidden">
+    <div className="flex h-screen bg-background overflow-hidden relative">
       <Sidebar activeModule={activeModule} onModuleChange={setActiveModule} />
 
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
@@ -86,12 +117,82 @@ export default function BoardShell() {
                   <span className="text-muted-foreground/40 text-xs">/</span>
                   <span className="text-xs font-semibold text-foreground">Board</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full"
-                    style={{ backgroundColor: "#22c55e" }}
-                  />
-                  Arclight Ventures
+                
+                <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                  {/* Recent Activity Button Tile */}
+                  <div className="relative">
+                    <button
+                      onClick={() => setShowNotifications(!showNotifications)}
+                      className="px-3.5 py-2 rounded-xl border border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground transition-all cursor-pointer flex items-center gap-2 text-xs font-semibold shadow-sm"
+                      title="Recent Activity"
+                      aria-label="Recent Activity Notifications"
+                    >
+                      <Bell className="w-3.5 h-3.5" />
+                      <span>Recent Activity</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                    </button>
+
+                    {showNotifications && (
+                      <div
+                        className="absolute right-0 mt-2 w-80 bg-card rounded-xl border border-border shadow-xl z-50 text-left overflow-hidden"
+                        style={{ boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)" }}
+                      >
+                        <div className="px-4 py-3 bg-muted/20 border-b border-border flex items-center justify-between">
+                          <p className="font-bold text-foreground text-xs uppercase tracking-wider">Recent Activity</p>
+                          <button
+                            onClick={() => setShowNotifications(false)}
+                            className="text-muted-foreground hover:text-foreground cursor-pointer text-xs font-medium"
+                          >
+                            Close
+                          </button>
+                        </div>
+                        <div className="max-h-80 overflow-y-auto p-3 flex flex-col gap-2 bg-background/30">
+                          {ACTIVITY_FEED.map((item) => {
+                            let Icon = AlertCircle;
+                            if (item.icon === "check-circle") Icon = CheckCircle2;
+                            else if (item.icon === "calendar") Icon = Calendar;
+                            else if (item.icon === "eye") Icon = Eye;
+                            else if (item.icon === "upload") Icon = Upload;
+                            else if (item.icon === "user-check") Icon = UserCheck;
+
+                            return (
+                              <button
+                                key={item.id}
+                                onClick={() => handleNotificationClick(item)}
+                                className="w-full flex gap-3 px-3.5 py-3 border border-border rounded-xl bg-card hover:bg-muted/40 hover:border-primary/30 transition-all text-left group cursor-pointer shadow-sm"
+                              >
+                                <div
+                                  className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+                                  style={{ backgroundColor: "var(--accent)" }}
+                                >
+                                  <Icon className="w-3.5 h-3.5" style={{ color: "var(--primary)" }} />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <p className="text-xs text-foreground font-medium group-hover:text-primary transition-colors leading-relaxed">
+                                    {item.text}
+                                  </p>
+                                  <p className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
+                                    <Clock className="w-2.5 h-2.5" />
+                                    {item.time}
+                                  </p>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <span className="w-px h-3.5 bg-border" />
+
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full"
+                      style={{ backgroundColor: "#22c55e" }}
+                    />
+                    Arclight Ventures
+                  </div>
                 </div>
               </div>
 
@@ -150,6 +251,97 @@ export default function BoardShell() {
 
       {showNewMeeting && (
         <NewMeetingModal onClose={() => setShowNewMeeting(false)} />
+      )}
+
+      {detailNotification && (
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div
+            className="bg-card rounded-xl border border-border shadow-2xl w-full max-w-md overflow-hidden"
+            style={{ animation: "animate-in fade-in zoom-in-95 duration-150" }}
+          >
+            {/* Header */}
+            <div className="px-6 py-4 bg-muted/20 border-b border-border flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-accent text-accent-foreground border border-border">
+                  Activity Audit
+                </span>
+              </div>
+              <button
+                onClick={() => setDetailNotification(null)}
+                className="text-muted-foreground hover:text-foreground cursor-pointer"
+                aria-label="Close details"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Content */}
+            <div className="p-6 flex flex-col gap-4">
+              <div className="flex gap-4">
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: "var(--accent)" }}
+                >
+                  <Eye className="w-5 h-5" style={{ color: "var(--primary)" }} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-foreground">{detailNotification.text}</h3>
+                  <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
+                    {detailNotification.time}
+                  </p>
+                </div>
+              </div>
+
+              <hr className="border-t border-border" />
+
+              <div className="flex flex-col gap-2 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Event Type</span>
+                  <span className="font-semibold text-foreground">Document View Log</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">User</span>
+                  <span className="font-semibold text-foreground">Marcus Alvarez</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Affiliation</span>
+                  <span className="font-semibold text-foreground">Sequoia Capital</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Document</span>
+                  <span className="font-semibold text-foreground underline cursor-pointer">Q3 Board Deck (v2)</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Action Details</span>
+                  <span className="font-semibold text-foreground">Viewed 12 slides (100% completion)</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Access Level</span>
+                  <span className="font-semibold text-emerald-600">✓ Full Access</span>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center justify-end gap-3">
+                <button
+                  onClick={() => setDetailNotification(null)}
+                  className="px-4 py-2 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer border border-border rounded-lg bg-card"
+                >
+                  Dismiss Audit Log
+                </button>
+                <button
+                  onClick={() => {
+                    setDetailNotification(null);
+                    setActiveModule("docs");
+                  }}
+                  className="px-4 py-2 text-xs font-bold text-white bg-primary hover:opacity-90 rounded-lg cursor-pointer"
+                >
+                  Open Docs Module
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

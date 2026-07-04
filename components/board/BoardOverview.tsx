@@ -399,13 +399,12 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
 
       {/* Card Body */}
       {connected ? (
-        <div className="px-7 py-5">
+        <div className="px-8 py-6">
           {/* Grid of 5 columns */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5 mb-5">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-5 mb-6">
             {/* Runway */}
             <div
-              className="bg-card rounded-lg p-3.5 flex flex-col justify-between"
-              style={{ border: "1px solid var(--border)" }}
+              className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border shadow-sm hover:shadow transition-shadow"
             >
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Runway</p>
               <div className="flex items-end justify-between mt-2.5">
@@ -421,8 +420,7 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
 
             {/* Monthly Burn */}
             <div
-              className="bg-card rounded-lg p-3.5 flex flex-col justify-between"
-              style={{ border: "1px solid var(--border)" }}
+              className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border shadow-sm hover:shadow transition-shadow"
             >
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Monthly Burn</p>
               <div className="flex items-end justify-between mt-2.5">
@@ -438,8 +436,7 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
 
             {/* Headcount */}
             <div
-              className="bg-card rounded-lg p-3.5 flex flex-col justify-between"
-              style={{ border: "1px solid var(--border)" }}
+              className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border shadow-sm hover:shadow transition-shadow"
             >
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Headcount</p>
               <div className="flex items-end justify-between mt-2.5">
@@ -455,8 +452,7 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
 
             {/* Cash Balance */}
             <div
-              className="bg-card rounded-lg p-3.5 flex flex-col justify-between"
-              style={{ border: "1px solid var(--border)" }}
+              className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border shadow-sm hover:shadow transition-shadow"
             >
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Cash Balance</p>
               <div className="flex items-end justify-between mt-2.5">
@@ -466,8 +462,7 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
 
             {/* Cap Table Events */}
             <div
-              className="bg-card rounded-lg p-3.5 flex flex-col justify-between"
-              style={{ border: "1px solid var(--border)" }}
+              className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border shadow-sm hover:shadow transition-shadow"
             >
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Cap Table Events</p>
               <div className="mt-2.5 min-h-[18px] flex items-end">
@@ -481,58 +476,60 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
             </div>
           </div>
 
-          <hr className="border-t border-border my-4" />
+          <hr className="border-t border-border my-5" />
 
-          {/* Links */}
-          <div className="flex items-center gap-5 text-xs font-semibold">
+          {/* Links as bordered button tiles */}
+          <div className="flex items-center gap-4 text-xs font-semibold">
             <button
               onClick={() => onNavigateModule?.("metrics")}
-              className="text-primary hover:underline transition-all cursor-pointer"
+              className="px-4 py-2 border border-border rounded-xl bg-card hover:bg-muted text-primary transition-all cursor-pointer shadow-sm flex items-center gap-1.5"
             >
-              View full Metrics &rarr;
+              <span>View full Metrics</span>
+              <span>&rarr;</span>
             </button>
             <button
               onClick={() => onNavigateModule?.("captable")}
-              className="text-primary hover:underline transition-all cursor-pointer"
+              className="px-4 py-2 border border-border rounded-xl bg-card hover:bg-muted text-primary transition-all cursor-pointer shadow-sm flex items-center gap-1.5"
             >
-              View full Cap Table &rarr;
+              <span>View full Cap Table</span>
+              <span>&rarr;</span>
             </button>
           </div>
         </div>
       ) : (
         <div className="relative">
           {/* Greyed out tiles */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5 px-7 py-5 opacity-[0.15] select-none pointer-events-none mb-2">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-5 px-8 py-6 opacity-[0.15] select-none pointer-events-none mb-4">
             {/* Runway */}
-            <div className="bg-card rounded-lg p-3.5 flex flex-col justify-between" style={{ border: "1px solid var(--border)" }}>
+            <div className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border">
               <p className="text-[10px] font-semibold uppercase tracking-wider">Runway</p>
               <div className="flex items-end justify-between mt-2.5">
                 <p className="text-[18px] font-extrabold leading-none">14 months</p>
               </div>
             </div>
             {/* Monthly Burn */}
-            <div className="bg-card rounded-lg p-3.5 flex flex-col justify-between" style={{ border: "1px solid var(--border)" }}>
+            <div className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border">
               <p className="text-[10px] font-semibold uppercase tracking-wider">Monthly Burn</p>
               <div className="flex items-end justify-between mt-2.5">
                 <p className="text-[18px] font-extrabold leading-none">$180K</p>
               </div>
             </div>
             {/* Headcount */}
-            <div className="bg-card rounded-lg p-3.5 flex flex-col justify-between" style={{ border: "1px solid var(--border)" }}>
+            <div className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border">
               <p className="text-[10px] font-semibold uppercase tracking-wider">Headcount</p>
               <div className="flex items-end justify-between mt-2.5">
                 <p className="text-[18px] font-extrabold leading-none">22</p>
               </div>
             </div>
             {/* Cash Balance */}
-            <div className="bg-card rounded-lg p-3.5 flex flex-col justify-between" style={{ border: "1px solid var(--border)" }}>
+            <div className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border">
               <p className="text-[10px] font-semibold uppercase tracking-wider">Cash Balance</p>
               <div className="flex items-end justify-between mt-2.5">
                 <p className="text-[18px] font-extrabold leading-none">$2.1M</p>
               </div>
             </div>
             {/* Cap Table Events */}
-            <div className="bg-card rounded-lg p-3.5 flex flex-col justify-between" style={{ border: "1px solid var(--border)" }}>
+            <div className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border">
               <p className="text-[10px] font-semibold uppercase tracking-wider">Cap Table Events</p>
               <div className="mt-2.5">
                 <p className="text-xs underline leading-tight">1 new grant approved</p>
@@ -547,7 +544,7 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
             </p>
             <button
               onClick={() => setConnected(true)}
-              className="mt-3 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-primary hover:opacity-90 transition-opacity shadow-sm cursor-pointer"
+              className="mt-3 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-primary hover:opacity-90 transition-opacity border border-primary/20 shadow-sm cursor-pointer"
               style={{ boxShadow: "0 1px 3px rgba(255,107,44,0.3)" }}
             >
               Connect Now
@@ -592,7 +589,7 @@ export default function BoardOverview({ onSchedule, onOpenMeeting, onNavigateMod
       </div>
 
       {/* ── Stats row ─────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-4 gap-5 mb-10">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
         {[
           { label: "Board Members", value: "5",  sub: "4 directors · 1 observer" },
           { label: "Meetings YTD",  value: "4",  sub: "1 upcoming"               },
@@ -601,8 +598,7 @@ export default function BoardOverview({ onSchedule, onOpenMeeting, onNavigateMod
         ].map((stat) => (
           <div
             key={stat.label}
-            className="bg-card rounded-xl px-6 py-5"
-            style={{ border: "1px solid var(--border)", boxShadow: "0 1px 2px rgba(0,0,0,0.04)" }}
+            className="bg-card rounded-xl px-8 py-6 border border-border shadow-sm hover:shadow transition-shadow"
           >
             <p className="text-[30px] font-extrabold leading-none" style={{ color: "var(--primary)" }}>
               {stat.value}
@@ -613,11 +609,8 @@ export default function BoardOverview({ onSchedule, onOpenMeeting, onNavigateMod
         ))}
       </div>
 
-      {/* ── Main grid ─────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-        {/* Left column */}
-        <div className="lg:col-span-2 flex flex-col gap-6">
+      {/* ── Main content stack ────────────────────────────────────────────── */}
+      <div className="flex flex-col gap-8">
 
           {/* ── Board Snapshot Card ── */}
           <BoardSnapshotCard onNavigateModule={onNavigateModule} />
@@ -627,11 +620,10 @@ export default function BoardOverview({ onSchedule, onOpenMeeting, onNavigateMod
 
           {/* ── Next Meeting — unified card ── */}
           <div
-            className="bg-card rounded-xl overflow-hidden"
-            style={{ border: "1px solid var(--border)", boxShadow: "0 1px 2px rgba(0,0,0,0.04)" }}
+            className="bg-card rounded-xl overflow-hidden border border-border shadow-sm"
           >
             {/* Header region */}
-            <div className="px-7 py-5 flex items-start justify-between">
+            <div className="px-8 py-6 flex items-start justify-between">
               <div>
                 <span
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-2.5"
@@ -670,11 +662,11 @@ export default function BoardOverview({ onSchedule, onOpenMeeting, onNavigateMod
               title="Agenda Preview"
               subtitle={`${nextMeeting.agenda.length} items · ${nextMeeting.agenda.reduce((s, i) => s + i.duration, 0)} min total`}
             />
-            <div className="px-7 py-2">
+            <div className="px-8 py-4">
               {nextAgendaPreview.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="flex items-center gap-4 py-3.5"
+                  className="flex items-center gap-4 py-4.5"
                   style={{
                     borderBottom:
                       idx < nextAgendaPreview.length - 1
@@ -713,13 +705,13 @@ export default function BoardOverview({ onSchedule, onOpenMeeting, onNavigateMod
               title="Attendance"
               subtitle={`${acceptedCount} of ${nextMeeting.rsvps.length} confirmed`}
             />
-            <div className="px-7 py-2">
+            <div className="px-8 py-4">
               {nextMeeting.rsvps.map((r, idx) => {
                 const member = BOARD_MEMBERS.find((m) => m.id === r.memberId)!;
                 return (
                   <div
                     key={r.memberId}
-                    className="flex items-center gap-4 py-3.5"
+                    className="flex items-center gap-4 py-4.5"
                     style={{
                       borderBottom:
                         idx < nextMeeting.rsvps.length - 1
@@ -748,18 +740,17 @@ export default function BoardOverview({ onSchedule, onOpenMeeting, onNavigateMod
 
           {/* ── Open Items card ── */}
           <div
-            className="bg-card rounded-xl overflow-hidden"
-            style={{ border: "1px solid var(--border)", boxShadow: "0 1px 2px rgba(0,0,0,0.04)" }}
+            className="bg-card rounded-xl overflow-hidden border border-border shadow-sm"
           >
             <SectionHeader icon={AlertCircle} title="Open Items" subtitle="Action items pending resolution" />
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
                   <tr style={{ borderBottom: "1px solid var(--border)" }}>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-widest px-7 py-3">Item</th>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-widest px-4 py-3">Owner</th>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-widest px-4 py-3">Due</th>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-widest px-4 py-3">Status</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-widest px-8 py-4">Item</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-widest px-4 py-4">Owner</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-widest px-4 py-4">Due</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-widest px-4 py-4">Status</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -776,16 +767,16 @@ export default function BoardOverview({ onSchedule, onOpenMeeting, onNavigateMod
                               : "none",
                         }}
                       >
-                        <td className="py-4 px-7 text-[13px] text-foreground font-medium">{item.title}</td>
-                        <td className="py-4 px-4">
+                        <td className="py-5 px-8 text-[13px] text-foreground font-medium">{item.title}</td>
+                        <td className="py-5 px-4">
                           {member ? (
                             <Avatar initials={member.initials} color={member.avatarColor} size="sm" title={member.name} />
                           ) : (
                             <span className="text-sm text-muted-foreground">{item.owner}</span>
                           )}
                         </td>
-                        <td className="py-4 px-4 text-[13px] text-muted-foreground whitespace-nowrap">{item.dueDate}</td>
-                        <td className="py-4 px-4"><StatusPill status={item.status} /></td>
+                        <td className="py-5 px-4 text-[13px] text-muted-foreground whitespace-nowrap">{item.dueDate}</td>
+                        <td className="py-5 px-4"><StatusPill status={item.status} /></td>
                       </tr>
                     );
                   })}
@@ -793,45 +784,6 @@ export default function BoardOverview({ onSchedule, onOpenMeeting, onNavigateMod
               </table>
             </div>
           </div>
-        </div>
-
-        {/* Right column — activity feed */}
-        <div>
-          <div
-            className="bg-card rounded-xl overflow-hidden sticky top-6"
-            style={{ border: "1px solid var(--border)", boxShadow: "0 1px 2px rgba(0,0,0,0.04)" }}
-          >
-            <SectionHeader icon={Eye} title="Recent Activity" />
-            <div className="px-6 py-5 flex flex-col gap-0">
-              {ACTIVITY_FEED.map((item, idx) => {
-                const Icon = ICON_MAP[item.icon] ?? AlertCircle;
-                return (
-                  <div
-                    key={item.id}
-                    className="flex gap-4 py-4"
-                    style={{
-                      borderBottom:
-                        idx < ACTIVITY_FEED.length - 1
-                          ? "1px solid var(--border)"
-                          : "none",
-                    }}
-                  >
-                    <div
-                      className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-                      style={{ backgroundColor: "var(--accent)" }}
-                    >
-                      <Icon className="w-4 h-4" style={{ color: "var(--primary)" }} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[13px] text-foreground leading-relaxed font-medium">{item.text}</p>
-                      <p className="text-[11px] text-muted-foreground mt-1">{item.time}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );
