@@ -123,7 +123,7 @@ export default function BoardShell() {
                   <div className="relative">
                     <button
                       onClick={() => setShowNotifications(!showNotifications)}
-                      className="px-3.5 py-2 rounded-xl border border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground transition-all cursor-pointer flex items-center gap-2 text-xs font-semibold shadow-sm"
+                      className="px-3.5 py-2 rounded-xl border border-primary/25 bg-accent hover:bg-primary hover:text-white hover:border-primary text-accent-foreground transition-all cursor-pointer flex items-center gap-2 text-xs font-semibold shadow-sm"
                       title="Recent Activity"
                       aria-label="Recent Activity Notifications"
                     >

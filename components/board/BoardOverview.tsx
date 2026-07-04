@@ -404,7 +404,8 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
           <div className="grid grid-cols-2 md:grid-cols-5 gap-5 mb-6">
             {/* Runway */}
             <div
-              className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border shadow-sm hover:shadow transition-shadow"
+              className="rounded-xl p-5 flex flex-col justify-between border shadow-sm hover:shadow transition-shadow"
+              style={{ backgroundColor: "rgba(239, 68, 68, 0.03)", borderColor: "rgba(239, 68, 68, 0.15)" }}
             >
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Runway</p>
               <div className="flex items-end justify-between mt-2.5">
@@ -420,7 +421,8 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
 
             {/* Monthly Burn */}
             <div
-              className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border shadow-sm hover:shadow transition-shadow"
+              className="rounded-xl p-5 flex flex-col justify-between border shadow-sm hover:shadow transition-shadow"
+              style={{ backgroundColor: "rgba(249, 115, 22, 0.03)", borderColor: "rgba(249, 115, 22, 0.15)" }}
             >
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Monthly Burn</p>
               <div className="flex items-end justify-between mt-2.5">
@@ -436,7 +438,8 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
 
             {/* Headcount */}
             <div
-              className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border shadow-sm hover:shadow transition-shadow"
+              className="rounded-xl p-5 flex flex-col justify-between border shadow-sm hover:shadow transition-shadow"
+              style={{ backgroundColor: "rgba(100, 116, 139, 0.03)", borderColor: "rgba(100, 116, 139, 0.15)" }}
             >
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Headcount</p>
               <div className="flex items-end justify-between mt-2.5">
@@ -452,7 +455,8 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
 
             {/* Cash Balance */}
             <div
-              className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border shadow-sm hover:shadow transition-shadow"
+              className="rounded-xl p-5 flex flex-col justify-between border shadow-sm hover:shadow transition-shadow"
+              style={{ backgroundColor: "rgba(16, 185, 129, 0.03)", borderColor: "rgba(16, 185, 129, 0.15)" }}
             >
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Cash Balance</p>
               <div className="flex items-end justify-between mt-2.5">
@@ -462,7 +466,8 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
 
             {/* Cap Table Events */}
             <div
-              className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border shadow-sm hover:shadow transition-shadow"
+              className="rounded-xl p-5 flex flex-col justify-between border shadow-sm hover:shadow transition-shadow"
+              style={{ backgroundColor: "rgba(59, 130, 246, 0.03)", borderColor: "rgba(59, 130, 246, 0.15)" }}
             >
               <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Cap Table Events</p>
               <div className="mt-2.5 min-h-[18px] flex items-end">
@@ -501,38 +506,38 @@ function BoardSnapshotCard({ onNavigateModule }: { onNavigateModule?: (moduleId:
           {/* Greyed out tiles */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-5 px-8 py-6 opacity-[0.15] select-none pointer-events-none mb-4">
             {/* Runway */}
-            <div className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border">
-              <p className="text-[10px] font-semibold uppercase tracking-wider">Runway</p>
+            <div className="rounded-xl p-5 flex flex-col justify-between border" style={{ backgroundColor: "rgba(239, 68, 68, 0.03)", borderColor: "rgba(239, 68, 68, 0.15)" }}>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Runway</p>
               <div className="flex items-end justify-between mt-2.5">
-                <p className="text-[18px] font-extrabold leading-none">14 months</p>
+                <p className="text-[18px] font-extrabold leading-none text-foreground">14 months</p>
               </div>
             </div>
             {/* Monthly Burn */}
-            <div className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border">
-              <p className="text-[10px] font-semibold uppercase tracking-wider">Monthly Burn</p>
+            <div className="rounded-xl p-5 flex flex-col justify-between border" style={{ backgroundColor: "rgba(249, 115, 22, 0.03)", borderColor: "rgba(249, 115, 22, 0.15)" }}>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Monthly Burn</p>
               <div className="flex items-end justify-between mt-2.5">
-                <p className="text-[18px] font-extrabold leading-none">$180K</p>
+                <p className="text-[18px] font-extrabold leading-none text-foreground">$180K</p>
               </div>
             </div>
             {/* Headcount */}
-            <div className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border">
-              <p className="text-[10px] font-semibold uppercase tracking-wider">Headcount</p>
+            <div className="rounded-xl p-5 flex flex-col justify-between border" style={{ backgroundColor: "rgba(100, 116, 139, 0.03)", borderColor: "rgba(100, 116, 139, 0.15)" }}>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Headcount</p>
               <div className="flex items-end justify-between mt-2.5">
-                <p className="text-[18px] font-extrabold leading-none">22</p>
+                <p className="text-[18px] font-extrabold leading-none text-foreground">22</p>
               </div>
             </div>
             {/* Cash Balance */}
-            <div className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border">
-              <p className="text-[10px] font-semibold uppercase tracking-wider">Cash Balance</p>
+            <div className="rounded-xl p-5 flex flex-col justify-between border" style={{ backgroundColor: "rgba(16, 185, 129, 0.03)", borderColor: "rgba(16, 185, 129, 0.15)" }}>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Cash Balance</p>
               <div className="flex items-end justify-between mt-2.5">
-                <p className="text-[18px] font-extrabold leading-none">$2.1M</p>
+                <p className="text-[18px] font-extrabold leading-none text-foreground">$2.1M</p>
               </div>
             </div>
             {/* Cap Table Events */}
-            <div className="bg-card rounded-xl p-5 flex flex-col justify-between border border-border">
-              <p className="text-[10px] font-semibold uppercase tracking-wider">Cap Table Events</p>
+            <div className="rounded-xl p-5 flex flex-col justify-between border" style={{ backgroundColor: "rgba(59, 130, 246, 0.03)", borderColor: "rgba(59, 130, 246, 0.15)" }}>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Cap Table Events</p>
               <div className="mt-2.5">
-                <p className="text-xs underline leading-tight">1 new grant approved</p>
+                <p className="text-xs underline leading-tight text-foreground">1 new grant approved</p>
               </div>
             </div>
           </div>
@@ -591,16 +596,48 @@ export default function BoardOverview({ onSchedule, onOpenMeeting, onNavigateMod
       {/* ── Stats row ─────────────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
         {[
-          { label: "Board Members", value: "5",  sub: "4 directors · 1 observer" },
-          { label: "Meetings YTD",  value: "4",  sub: "1 upcoming"               },
-          { label: "Resolutions",   value: "5",  sub: "2 pending signatures"      },
-          { label: "Open Items",    value: "3",  sub: "1 overdue"                 },
+          { 
+            label: "Board Members", 
+            value: "5",  
+            sub: "4 directors · 1 observer", 
+            bgColor: "rgba(79, 70, 229, 0.04)", 
+            borderColor: "rgba(79, 70, 229, 0.2)", 
+            color: "#4F46E5" 
+          },
+          { 
+            label: "Meetings YTD",  
+            value: "4",  
+            sub: "1 upcoming", 
+            bgColor: "rgba(16, 185, 129, 0.04)", 
+            borderColor: "rgba(16, 185, 129, 0.2)", 
+            color: "#10B981" 
+          },
+          { 
+            label: "Resolutions",   
+            value: "5",  
+            sub: "2 pending signatures", 
+            bgColor: "rgba(245, 158, 11, 0.04)", 
+            borderColor: "rgba(245, 158, 11, 0.2)", 
+            color: "#D97706" 
+          },
+          { 
+            label: "Open Items",    
+            value: "3",  
+            sub: "1 overdue", 
+            bgColor: "rgba(244, 63, 94, 0.04)", 
+            borderColor: "rgba(244, 63, 94, 0.2)", 
+            color: "#E11D48" 
+          },
         ].map((stat) => (
           <div
             key={stat.label}
-            className="bg-card rounded-xl px-8 py-6 border border-border shadow-sm hover:shadow transition-shadow"
+            className="rounded-xl px-8 py-6 border shadow-sm hover:shadow transition-all"
+            style={{ 
+              backgroundColor: stat.bgColor, 
+              borderColor: stat.borderColor 
+            }}
           >
-            <p className="text-[30px] font-extrabold leading-none" style={{ color: "var(--primary)" }}>
+            <p className="text-[30px] font-extrabold leading-none" style={{ color: stat.color }}>
               {stat.value}
             </p>
             <p className="text-[13px] font-semibold text-foreground mt-2">{stat.label}</p>
